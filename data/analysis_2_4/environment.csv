@@ -1,0 +1,2 @@
+﻿computer,python,pandas,numpy,os,processor,logical_cpus,sklearn,torch,statsmodels,duckdb
+Основной компьютер,3.12.7,2.2.3,1.26.4,Windows-10-10.0.19045-SP0,"Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",8,1.9.1,2.14.1+cpu,0.15.0,2.0.0

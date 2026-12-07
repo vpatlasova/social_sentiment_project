@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Анализ пользовательских настроений в социальных сетях для выявления общественных трендов и реакций</title><link rel="stylesheet" href="style.css"><script src="plotly.min.js"></script></head><body>
+<div class="shell">
+<nav class="topnav" aria-label="Разделы исследования"><div class="tabs" role="tablist">
+<button class="tab active" role="tab" id="tab-overview" data-page="overview" aria-selected="true" aria-controls="page-overview">О проекте</button>
+<button class="tab" role="tab" id="tab-data" data-page="data" aria-selected="false" aria-controls="page-data">Данные</button>
+<button class="tab" role="tab" id="tab-topics" data-page="topics" aria-selected="false" aria-controls="page-topics">Темы и события</button>
+<button class="tab" role="tab" id="tab-hypothesis" data-page="hypothesis" aria-selected="false" aria-controls="page-hypothesis">Гипотеза</button>
+<button class="tab" role="tab" id="tab-reactions" data-page="reactions" aria-selected="false" aria-controls="page-reactions">Лайки и репосты</button>
+<button class="tab" role="tab" id="tab-forecast" data-page="forecast" aria-selected="false" aria-controls="page-forecast">Модели</button>
+<button class="tab" role="tab" id="tab-pipeline" data-page="pipeline" aria-selected="false" aria-controls="page-pipeline">Pipeline</button>
+</div></nav>
+<main class="wrap">
+<noscript><div class="error">Для отображения графиков требуется JavaScript.</div></noscript>
+
+<section class="page" id="page-overview" role="tabpanel" aria-labelledby="tab-overview">
+  <section class="hero"><div class="hero-text"><h1>Анализ пользовательских настроений в социальных сетях для выявления общественных трендов и реакций</h1><h2>Цель проекта</h2><p>Сократить время и трудозатраты на выявление изменений интереса к темам и настроений пользователей в социальных сетях за счёт автоматического анализа текстов публикаций и реакций на них.</p></div><div class="hero-number"><h2>Объём данных</h2><strong>48 120</strong><p>публикаций после очистки</p><div class="hero-sep"></div><p>из четырёх источников</p></div></section>
+  <div class="grid-two"><section class="panel"><h2>Аналитическая гипотеза</h2><p class="statement">Эмоционально окрашенные публикации (положительные и отрицательные) чаще получают активный отклик аудитории, чем нейтральные. При этом выраженность данной закономерности различается в зависимости от темы обсуждения.</p></section><section class="panel"><h2>Бизнес-цель</h2><p>Снизить расходы организаций на ручной мониторинг социальных сетей за счёт автоматического анализа тональности, выявления популярных тем и отбора публикаций, которые могут вызвать активное обсуждение.</p><p>Экономический эффект ожидается за счёт сокращения времени на просмотр и первичную обработку публикаций.</p></section></div>
+</section>
+
+<section class="page" id="page-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+  <header class="page-lead"><h1>Данные</h1></header>
+  <div class="grid-two">
+    <section class="panel source-panel"><h2>Источники и периоды анализа</h2>
+      <div class="table-wrap"><table><thead><tr><th>Источник и период</th><th>Формат</th><th>После<br>очистки</th><th>Основная<br>выборка</th></tr></thead><tbody>
+        <tr><td>Social Media Sentiments<span class="source-period">05.2010 - 10.2023</span></td><td>CSV</td><td>712</td><td>712</td></tr>
+        <tr><td>Politics<span class="source-period">01.2013 - 12.2023</span></td><td>XML</td><td>17 170</td><td>16 418</td></tr>
+        <tr><td>Movies &amp; TV<span class="source-period">01.2013 - 12.2023</span></td><td>XML</td><td>22 924</td><td>21 241</td></tr>
+        <tr><td>Bluesky<span class="source-period">07.2023 - 03.2024</span></td><td>API / JSON</td><td>7 314</td><td>6 873</td></tr>
+      </tbody><tfoot><tr><th colspan="2">Всего публикаций</th><td>48 120</td><td>45 244</td></tr></tfoot></table></div>
+    </section>
+    <section class="panel preparation-panel"><h2>Подготовка и разметка</h2>
+      <p>Тексты очищены и приведены к единому формату. Из них удалены HTML-теги, ссылки, упоминания пользователей и лишние пробелы. Данные объединены в одну таблицу и сохранены в DuckDB.</p>
+      <h3>Разметка тональности</h3>
+      <p>Каждому тексту присвоена тональность: положительная, нейтральная или отрицательная.</p>
+      <div class="annotation-comparison" aria-label="Совпадение с исходными метками на 67 публикациях">
+        <p>Совпадение с исходными метками на <strong>67 публикациях</strong></p>
+        <div class="method-score"><div><strong>RoBERTa</strong><span>Основная разметка</span><b>64,2%</b></div><div class="score-track"><span style="width:64.2%"></span></div></div>
+        <div class="method-score secondary-score"><div><strong>VADER</strong><span>Дополнительная проверка</span><b>52,2%</b></div><div class="score-track"><span style="width:52.2%"></span></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="filter-panel" id="filterPanel" aria-labelledby="filtersTitle"><header class="filter-header"><h2 id="filtersTitle">Выбор публикаций</h2><div class="filter-actions"><span class="filter-status" id="filterStatus" aria-live="polite"></span><button class="button secondary" id="reset" type="button">Сбросить</button></div></header><div class="filters">
+    <div class="field source-field"><label for="source">Источник</label><select id="source"><option value="all">Все источники</option></select></div>
+    <fieldset class="field period-field"><legend>Период</legend><div class="months"><div class="month-control"><label for="from">С</label><input aria-label="Начало периода" id="from" type="month" lang="ru"></div><div class="month-control"><label for="to">По</label><input aria-label="Конец периода" id="to" type="month" lang="ru"></div></div></fieldset>
+    <div class="field topic-field"><label for="topic">Популярная тема</label><select id="topic"><option value="">Все темы</option></select></div>
+    <div class="field"><label for="tone">Тональность</label><select id="tone"><option value="all">Все тональности</option><option value="emotional">Эмоциональная</option><option value="negative">Отрицательная</option><option value="neutral">Нейтральная</option><option value="positive">Положительная</option></select></div>
+    <div class="field"><label for="activity">Обсуждение</label><select id="activity"><option value="all">Все публикации</option><option value="1">Активное</option><option value="0">Неактивное</option><option value="missing">Нет данных об ответах</option></select></div>
+  </div><p class="warning" id="dateWarning" hidden>Начало периода позже окончания.</p></section>
+  <div class="grid-two"><section class="panel"><h2>Тональность публикаций</h2><div class="plot" id="tonePlot"></div></section><section class="panel"><h2>Количество ответов</h2><div class="plot" id="repliesPlot"></div></section></div>
+</section>
+
+<section class="page" id="page-topics" role="tabpanel" aria-labelledby="tab-topics" hidden>
+  <header class="page-lead"><h1>Темы и события</h1><div class="topic-period"><label for="topicFrom">Период</label><input type="month" id="topicFrom" value="2013-01" min="2013-01" max="2023-12" aria-label="Начало периода тем"><span>-</span><input type="month" id="topicTo" value="2023-12" min="2013-01" max="2023-12" aria-label="Конец периода тем"><button class="button secondary" id="topicReset" type="button">Весь период</button></div></header>
+  <div class="grid-two"><section class="panel"><h2>Самые частые темы вопросов · Politics</h2><div class="plot" id="topPoliticsPlot"></div></section><section class="panel"><h2>Самые частые темы вопросов · Movies &amp; TV</h2><div class="plot" id="topMoviesPlot"></div></section></div>
+  <div class="grid-two"><section class="panel"><h2>Доля вопросов по темам во времени · Politics</h2><div class="plot" id="dynamicsPoliticsPlot"></div></section><section class="panel"><h2>Доля вопросов по темам во времени · Movies &amp; TV</h2><div class="plot" id="dynamicsMoviesPlot"></div></section></div>
+  <div class="grid-two events-comparison">
+    <section class="panel"><h2>Количество вопросов до и в месяц события</h2><p class="caption">Среднее за три предыдущих месяца и месяц события</p><div class="plot" id="eventsPlot"></div></section>
+    <section class="panel"><h2>Доля активных обсуждений до и в месяц события</h2><p class="caption">Среднее за три предыдущих месяца и месяц события</p><div class="plot" id="eventActivityPlot"></div></section>
+  </div>
+  <section class="panel result-text"><h2>Вывод по темам и событиям</h2><p>Были выявлены самые популярные темы.</p><p>Рост интереса к темам часто совпадает с реальными событиями. Однако увеличение количества вопросов не всегда сопровождается ростом их эмоциональности и активности обсуждений.</p><p>Во всех трёх рассмотренных случаях количество вопросов в месяц события значительно увеличилось. Доли эмоциональных вопросов и активных обсуждений изменились по-разному.</p></section>
+</section>
+
+<section class="page" id="page-hypothesis" role="tabpanel" aria-labelledby="tab-hypothesis" hidden>
+  <header class="page-lead"><h1>Связь тональности с активностью обсуждений</h1><p>Stack Exchange: Politics и Movies &amp; TV · 2013-2023 годы · 37 659 вопросов</p></header>
+  <header class="test-intro"><h2>Z-тест двух долей</h2><p>Положительные и отрицательные вопросы объединены в эмоциональную группу. Проверено, различается ли доля активных обсуждений у эмоциональных и нейтральных вопросов.</p></header>
+  <div class="grid-two statistical-comparison">
+    <section class="panel"><h2>Доля вопросов с тремя и более ответами</h2><div class="plot" id="stackComparePlot"></div><p class="test-values-label">p-value после поправки Холма</p><div class="test-values" id="fixedCompare"></div></section>
+    <section class="panel"><h2>Разница долей и 95%-е интервалы</h2><div class="plot" id="stackCIPlot"></div><p>Точка показывает разницу долей в процентных пунктах. Например, в Politics: <strong>39,16% - 25,60% = 13,56 п.п.</strong> Отрезок показывает 95%-й доверительный интервал.</p></section>
+  </div>
+  <section class="takeaway test-result"><p><strong>В обоих сообществах эмоциональные вопросы чаще набирают три и более ответа, чем нейтральные.</strong> В Politics разница составляет 13,56 процентного пункта, а в Movies &amp; TV - 1,93. Статистическая проверка подтвердила различие в каждом сообществе.</p></section>
+  <section class="panel tone-detail"><div><h2>Доля активных обсуждений для каждой тональности</h2><div class="plot" id="stackToneActivityPlot"></div></div><div class="chart-prose"><p>В обоих сообществах отрицательные вопросы чаще получают активный отклик.</p><p>Положительных вопросов значительно меньше, поэтому по ним нельзя сделать такой же уверенный вывод.</p></div></section>
+  <header class="test-intro"><h2>Связь тональности с ответами после учёта других признаков</h2><p>С помощью логистической регрессии проверено, сохраняется ли разница между эмоциональными и нейтральными вопросами при учёте года публикации, сообщества и длины текста. При оценке надёжности результата учтено, что один автор может задать несколько вопросов.</p></header>
+  <div class="grid-two regression-comparison">
+    <section class="panel"><h2>Шансы получить три и более ответа</h2><p class="caption">Эмоциональные вопросы по сравнению с нейтральными · OR и 95%-й интервал</p><div class="plot" id="adjustedPlot"></div><p>У эмоциональных вопросов шансы получить три и более ответа выше: <strong>в 1,889 раза в Politics и в 1,160 раза в Movies &amp; TV.</strong> Это отношение шансов (OR). Значение 1 означает одинаковые шансы у двух групп.</p><p class="test-values-label">p-value после поправки Холма</p><div class="test-values" id="fixedAdjusted"></div></section>
+    <section class="panel"><h2>Тональность сильнее связана с ответами в Politics</h2><p class="caption">Сравнение показателей OR двух сообществ · 95%-й интервал</p><div class="plot" id="interactionPlot"></div><p>Показатель OR в Politics <strong>в 1,629 раза выше</strong>, чем в Movies &amp; TV. Значение выше 1 показывает, что связь тональности с получением трёх и более ответов сильнее в Politics.</p><p class="test-values-label">p-value после поправки Холма</p><div class="test-values" id="interactionPvalue"></div></section>
+  </div>
+  <section class="takeaway test-result"><p><strong>Разница между эмоциональными и нейтральными вопросами сохраняется после учёта года, сообщества и длины текста.</strong> В Politics тональность сильнее связана с получением трёх и более ответов, чем в Movies &amp; TV. Статистическая проверка подтвердила и это различие между сообществами.</p></section>
+  <div class="grid-two"><section class="panel"><h2>Разница долей активных обсуждений · Politics</h2><p class="caption">По темам: эмоциональные минус нейтральные, п.п.</p><div class="plot" id="topicPoliticsPlot"></div><p>Доля активных обсуждений выше у эмоциональных вопросов во всех восьми рассмотренных темах.</p></section><section class="panel"><h2>Разница долей активных обсуждений · Movies &amp; TV</h2><p class="caption">По темам: эмоциональные минус нейтральные, п.п.</p><div class="plot" id="topicMoviesPlot"></div><p>Такая закономерность наблюдается в шести из восьми тем. Отдельные тесты по темам не проводились.</p></section></div>
+  <section class="panel"><h2>Сохраняется ли результат при замене RoBERTa на VADER</h2><p class="caption">Stack Exchange · разница долей вопросов с тремя и более ответами: эмоциональные минус нейтральные, п.п.</p><div class="grid-two"><div class="plot" id="vaderComparePlot"></div><div class="chart-prose"><p>Тональность одних и тех же вопросов определена двумя методами. Затем для каждого метода заново рассчитана разница между эмоциональными и нейтральными вопросами.</p><p><strong>При обоих способах разметки эмоциональные вопросы чаще набирают три и более ответа.</strong> С VADER разница составляет 9,71 процентного пункта в Politics и 2,01 в Movies &amp; TV. Направление результата сохраняется.</p></div></div></section>
+  <div class="grid-two">
+    <section class="panel"><h2>Связь тональности с ответами в Bluesky</h2><p class="caption">6 873 публикации · июль 2023 - март 2024</p><p>Связь проверена на другой платформе, чтобы понять, повторяется ли результат за пределами Stack Exchange. Здесь сравнивается доля постов, получивших хотя бы один ответ.</p><div class="plot" id="blueComparePlot"></div><p>У эмоциональных постов доля публикаций с ответами выше на <strong>7,53 п.п.</strong> Связь сохраняется и при учёте месяца публикации и длины текста. Результат наблюдается и в данных Bluesky.</p><details class="details"><summary>Результаты статистической проверки</summary><p>Z-тест двух долей: p-value = 7,41 × 10<sup>-11</sup>. Регрессия с учётом месяца и длины текста: <strong>OR = 1,248; p-value = 0,00345</strong>.</p></details></section>
+    <section class="panel"><h2>Разница долей активных обсуждений в общих темах</h2><p class="caption">Эмоциональные минус нейтральные, п.п. · июль 2023 - март 2024</p><div class="plot" id="matchedHeatmapPlot"></div><p>Для пяти тем сравнение возможно на обеих платформах: в каждой группе есть не менее 15 публикаций. Во всех пяти доля активных обсуждений выше у эмоциональных публикаций.</p></section>
+  </div>
+  <section class="outcome hypothesis-outcome"><h2>Обе части гипотезы получили статистическую поддержку</h2><p><strong>Эмоциональные вопросы чаще получают активный отклик. В Politics эта связь сильнее, чем в Movies &amp; TV.</strong> Связь сохраняется при учёте других признаков.</p></section>
+</section>
+
+<section class="page" id="page-reactions" role="tabpanel" aria-labelledby="tab-reactions" hidden>
+  <header class="page-lead"><h1>Тональность, лайки и репосты</h1><p>712 публикаций Social Media Sentiments</p></header>
+  <section class="plain-prose"><p>В основной проверке гипотезы активность оценивалась по ответам. Здесь рассмотрены другие реакции - лайки и репосты - на другом наборе данных. Этот блок дополняет исследование активности; лайки и репосты не используются как отдельное подтверждение гипотезы об обсуждениях.</p></section>
+  <div class="grid-two"><section class="panel"><h2>Среднее количество лайков</h2><div class="plot" id="likesPlot"></div></section><section class="panel"><h2>Среднее количество репостов</h2><div class="plot" id="repostsPlot"></div></section></div>
+  <div class="grid-wide"><section class="panel"><h2>Положительные публикации получают больше лайков и репостов</h2><p>Положительные публикации в среднем получают больше лайков и репостов, чем нейтральные и отрицательные.</p><p>Это может объясняться тем, что разные виды активности отражают разные реакции пользователей, например, пользователи чаще выражают своё одобрение положительных публикаций с помощью лайков, тогда как отрицательные публикации могут вызывать более активное обсуждение.</p></section><section class="panel"><h2>Лайки и репосты тесно связаны</h2><p>Корреляция лайков и репостов равна <strong>0,9985</strong>. В 413 из 712 публикаций лайков ровно вдвое больше репостов. Эти показатели нельзя считать независимыми подтверждениями результата.</p><p>Точные причины поведения пользователей по имеющимся данным установить нельзя.</p></section></div>
+</section>
+
+<section class="page" id="page-forecast" role="tabpanel" aria-labelledby="tab-forecast" hidden>
+  <header class="page-lead"><h1>Прогноз активности</h1><p>Train: 2013-2019 · Validation: 2020-2021 · Test: 2022-2023</p></header>
+  <div class="grid-wide"><section class="panel"><h2>Качество моделей и вклад тональности</h2><div class="plot" id="mlPlot"></div><p class="caption">Macro-F1: участок шкалы 0,55-0,61. Baseline: 0,4335.</p></section><section class="panel result-text best-result"><h2>Лучший результат - MLP с тональностью</h2><p class="stat-line"><strong>0,5970</strong><span>Macro-F1 на Test</span></p></section></div>
+  <section class="panel tone-detail"><div><h2>Матрица ошибок MLP</h2><div class="plot" id="confusionPlot"></div></div><div class="chart-prose result-text"><h2>Найдено 72,7% активных обсуждений</h2><p>Из <strong>1 087</strong> действительно активных вопросов модель обнаружила <strong>790</strong>.</p><p>Из <strong>2 203</strong> вопросов, которые модель назвала активными, действительно активными оказались <strong>790 - это 35,9%</strong>.</p><p>Модель находит большую часть активных обсуждений, но часто ошибочно относит к ним неактивные вопросы.</p></div></section>
+</section>
+
+<section class="page" id="page-pipeline" role="tabpanel" aria-labelledby="tab-pipeline" hidden>
+  <header class="page-lead"><h1>Pipeline</h1><p>Последовательность обработки данных: от подготовки публикаций до проверки гипотезы и прогноза активности. Схема показывает связи между этапами. В таблицах сравниваются время работы методов, объём памяти и качество моделей.</p></header>
+  <div class="grid-graph">
+    <section class="panel">
+      <div class="compact-title"><button class="button secondary" id="graphExpand" type="button">Увеличить</button></div>
+      <img id="pipelineImage" class="pipeline-img" alt="Граф вычислений с классами и свойствами">
+      <div class="prose"><h2>Структура блоков</h2><p>Сверху - название элемента. Ниже - его класс. В нижней части - свойства в формате «название: значение». Стрелки показывают передачу данных между этапами.</p><p>Например, Politics - конкретный источник; класс - «Источник данных»; свойства - формат XML и данные о вопросах и тегах.</p></div>
+    </section>
+    <section class="panel">
+      <h2>Сравнение методов</h2>
+      <div class="table-wrap"><table class="benchmark-table">
+        <thead><tr><th scope="col">Метод</th><th scope="col">Время / размер</th></tr></thead>
+        <tbody>
+          <tr class="benchmark-group"><th colspan="2" scope="rowgroup">Чтение 48 120 записей</th></tr>
+          <tr><td>CSV</td><td>1,17 с</td></tr>
+          <tr class="method-selected"><td>DuckDB</td><td>0,20 с</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="benchmark-group"><th colspan="2" scope="rowgroup">Присоединение разметки</th></tr>
+          <tr class="method-selected"><td>Pandas merge</td><td>0,0545 с</td></tr>
+          <tr><td>DuckDB JOIN</td><td>0,0558 с</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="benchmark-group"><th colspan="2" scope="rowgroup">RoBERTa на GPU · 2 000 текстов</th></tr>
+          <tr><td>FP32</td><td>16,07 с</td></tr>
+          <tr class="method-selected"><td>FP16</td><td>4,39 с</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="benchmark-group"><th colspan="2" scope="rowgroup">Матрица Train · 26 937 × 3 005</th></tr>
+          <tr class="method-selected"><td>Разреженная CSR · основной формат</td><td>6,64 МиБ</td></tr>
+          <tr><td>Плотная float32 · только для MLP</td><td>308,78 МиБ*</td></tr>
+        </tbody>
+      </table></div>
+      <p class="caption">Чтение и объединение: медиана трёх запусков. *Размер плотной матрицы рассчитан по числу элементов.</p>
+      <h3>Время обучения и качество моделей</h3>
+      <p class="caption">Модели с тональностью · Macro-F1 на Validation</p>
+      <div class="table-wrap"><table class="benchmark-table">
+        <thead><tr><th scope="col">Модель</th><th scope="col">Train, с</th><th scope="col">Macro-F1</th></tr></thead>
+        <tbody>
+          <tr><td>Logistic Regression</td><td>0,47</td><td>0,5576</td></tr>
+          <tr><td>Linear SVM</td><td>0,43</td><td>0,5599</td></tr>
+          <tr class="method-selected"><td>MLP</td><td>16,73</td><td>0,5636</td></tr>
+        </tbody>
+      </table></div>
+      <p>MLP выбрана по лучшему качеству на Validation.</p><p class="caption">Время MLP: подготовка тензоров и обучение до 5-й эпохи.</p>
+    </section>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Переход между разделами"><button class="button secondary" id="prevPage" type="button">Назад</button><button class="button" id="nextPage" type="button">Далее: Данные →</button></nav>
+</main></div>
+<dialog id="graphDialog"><div class="dialog-head"><h2>Граф вычислений</h2><button class="button secondary" id="graphClose" type="button">Закрыть</button></div><div class="dialog-image" id="graphLarge"></div></dialog>
+
+<script src="data.js"></script>
+<script>document.getElementById('pipelineImage').src = PIPELINE_IMAGE;
+const RESEARCH = DATA.research;
+const rows = DATA.rows; // [источник, месяц, тональность, активность, ответы, лайки, репосты, темы]
+const sources = DATA.sources;
+const toneLabels = ['Отрицательная','Нейтральная','Положительная'];
+const toneColors = ['#DD4B42','#9197A3','#0198AF'];
+const sourceColors = ['#275E9F','#0198AF','#4DC6C5','#233E76'];
+const $ = id => document.getElementById(id);
+const format = (x, digits=2) => x == null || !Number.isFinite(x) ? 'н/д' : x.toLocaleString('ru-RU',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const integer = x => format(x,0);
+const signed = x => x == null || !Number.isFinite(x) ? 'н/д' : (x>0?'+':'')+format(x,2);
+const scientific = x => x >= 0.0001 ? format(x,5) : x.toExponential(2).replace('.',',').replace(/e(-?)(\d+)/, ' × 10<sup>$1$2</sup>');
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const counts = list => { const m=new Map(); for(const r of list)for(const t of r[7])m.set(t,(m.get(t)||0)+1); return m; };
+const byCount = m => [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+const minMonth = rows.reduce((a,r)=>r[1]<a?r[1]:a,rows[0][1]);
+const maxMonth = rows.reduce((a,r)=>r[1]>a?r[1]:a,rows[0][1]);
+const bounds = sources.map((_,i)=>{const a=rows.filter(r=>r[0]===i).map(r=>r[1]).sort();return [a[0],a[a.length-1]];});
+for(const [i,s] of sources.entries()) $('source').add(new Option(s,String(i)));
+for(const id of ['from','to']){$(id).min=minMonth;$(id).max=maxMonth;}
+$('from').value=minMonth;$('to').value=maxMonth;
+function timeSourceRows(){
+  const source=$('source').value, start=$('from').value||minMonth, end=$('to').value||maxMonth;
+  $('dateWarning').hidden = start <= end;
+  return rows.filter(r=>(source==='all'||r[0]===Number(source))&&r[1]>=start&&r[1]<=end);
+}
+function refreshTopics(){
+  const available = timeSourceRows();
+  const totals = counts(available);
+  const popular = new Set();
+  if($('source').value === 'all') {
+    for(let i=0; i<sources.length; i++) {
+      const sourceRows = available.filter(r=>r[0]===i);
+      for(const [name] of byCount(counts(sourceRows)).slice(0,5)) popular.add(name);
+    }
+  } else {
+    for(const [name] of byCount(totals).slice(0,10)) popular.add(name);
+  }
+  const pick=$('topic'), current=pick.value;
+  pick.replaceChildren(new Option('Все темы',''));
+  for(const [name,n] of byCount(totals))if(popular.has(name))pick.add(new Option(`${name} (${integer(n)})`,name));
+  pick.value=popular.has(current)?current:'';
+}
+function baseRows(){const t=$('topic').value;return timeSourceRows().filter(r=>!t||r[7].includes(t));}
+function overviewRows(base){
+  const tone=$('tone').value, active=$('activity').value;
+  return base.filter(r=>(tone==='all'||(tone==='emotional'?r[2]!==1:DATA.tones[r[2]]===tone))&&
+    (active==='all'||(active==='missing'?r[3]===null:r[3]===Number(active))));
+}
+// Общие параметры графиков. Plotly подключается из локального файла.
+const config = {responsive:true,displaylogo:false,modeBarButtonsToRemove:['lasso2d','select2d','autoScale2d'],toImageButtonOptions:{format:'png',scale:2}};
+function layout(extra={}) {
+  const chart={font:{family:'Arial, sans-serif',size:15,color:'#233E76'},
+    paper_bgcolor:'#fff',plot_bgcolor:'#fff',margin:{l:50,r:18,t:15,b:65},height:310,
+    uniformtext:{minsize:15,mode:'show'},
+    legend:{orientation:'h',y:-.25,x:0,font:{size:15}},hoverlabel:{align:'left',font:{family:'Arial, sans-serif',size:15}},
+    xaxis:{automargin:true,gridcolor:'#edf1f6'},yaxis:{automargin:true,gridcolor:'#e5eaf2',zerolinecolor:'#9197A3'},...extra};
+  for(const name of ['xaxis','yaxis']) {
+    const axis=chart[name];
+    axis.automargin=true;
+    if(axis.title)axis.title={...axis.title,font:{size:15},standoff:12};
+  }
+  return chart;
+}
+function draw(id,traces,options,message='Нет данных для выбранных фильтров.'){
+  const element=$(id);
+  if(!traces.length){Plotly.purge(element);element.replaceChildren();const empty=document.createElement('div');empty.className='empty';empty.textContent=message;element.append(empty);return Promise.resolve();}
+  if(element.querySelector('.empty'))element.replaceChildren();
+  return Plotly.react(element,traces,layout(options),config);
+}
+function stats(list){
+  const result={n:[0,0],active:[0,0],pct:[null,null],diff:null};
+  for(const r of list){if(r[3]===null)continue;const i=r[2]===1?0:1;result.n[i]++;result.active[i]+=r[3];}
+  for(let i=0;i<2;i++)if(result.n[i])result.pct[i]=100*result.active[i]/result.n[i];
+  if(result.pct.every(v=>v!==null))result.diff=result.pct[1]-result.pct[0];
+  return result;
+}
+function groupBySource(list){return sources.map((_,i)=>list.filter(r=>r[0]===i));}
+
+function fixedResults(){
+  const comparisons=DATA.comparisons.filter(r=>r.source!=='Bluesky').sort((a,b)=>sources.indexOf(a.source)-sources.indexOf(b.source));
+  $('fixedCompare').innerHTML=comparisons.map(r=>`<span><strong>${esc(r.source)}:</strong> p = ${scientific(r.p_holm??r.p_value)}</span>`).join('');
+  const adjusted=DATA.adjusted.filter(r=>sources.slice(0,2).includes(r.comparison)).sort((a,b)=>sources.indexOf(a.comparison)-sources.indexOf(b.comparison));
+  $('fixedAdjusted').innerHTML=adjusted.map(r=>`<span><strong>${esc(r.comparison)}:</strong> p = ${scientific(r.p_holm)}</span>`).join('');
+  const interaction=DATA.adjusted.find(r=>r.comparison==='Различие связи Politics / Movies & TV');
+  $('interactionPvalue').innerHTML='<span>p = '+scientific(interaction.p_holm)+'</span>';
+}
+// Обновляем графики при изменении любого фильтра.
+const mlResults=[["Baseline", 0.4335168195718654, null], ["Logistic Regression", 0.5695835737650912, 0.5768074275733722], ["Linear SVM", 0.5672488966657263, 0.5753770555583103], ["MLP", 0.582880895826264, 0.5969534626636563]];
+const eventResults=[["Brexit: решение суда", 20.0, 101.0, 11.666666666666666, 15.84158415841584, 33.33333333333333, 21.782178217821784], ["Avengers: Endgame", 21.33333333333333, 107.0, 9.375, 5.607476635514018, 20.3125, 33.64485981308411], ["Финал Game of Thrones", 18.33333333333333, 130.0, 18.181818181818183, 23.07692307692308, 34.54545454545455, 32.30769230769231]];
+const confusion=[[2131, 1413], [297, 790]];
+
+
+async function overview(list) {
+  const present = groupBySource(list).map((g,i)=>({g,i})).filter(({g})=>g.length);
+  let toneTraces;
+  let toneLayout;
+  if(present.length === 1) {
+    const {g} = present[0];
+    const values = [0,1,2].map(j=>100*g.filter(r=>r[2]===j).length/g.length);
+    toneTraces = [{type:'bar',orientation:'h',y:toneLabels,x:values,width:.45,
+      marker:{color:toneColors},text:values.map(v=>format(v,2)+'%'),textposition:'outside',cliponaxis:false,
+      hovertemplate:'%{y}<br>%{text}<extra></extra>'}];
+    toneLayout = {height:290,showlegend:false,margin:{l:130,r:48,t:12,b:45},
+      xaxis:{title:{text:'Доля публикаций, %'},range:[0,108],tickvals:[0,25,50,75,100],gridcolor:'#e5eaf2'},
+      yaxis:{autorange:'reversed',automargin:true}};
+  } else {
+    toneTraces = present.length ? [0,1,2].map(j=>({type:'bar',orientation:'h',name:toneLabels[j],
+      y:present.map(({i})=>sources[i]),x:present.map(({g})=>100*g.filter(r=>r[2]===j).length/g.length),
+      width:.48,marker:{color:toneColors[j]},
+      text:present.map(({g})=>{const p=100*g.filter(r=>r[2]===j).length/g.length;return p>=9?format(p,1)+'%':'';}),
+      textposition:'inside',insidetextanchor:'middle',textfont:{color:'#fff',size:15},
+      hovertemplate:'%{y}<br>%{x:.2f}%<extra>%{fullData.name}</extra>'})) : [];
+    toneLayout = {height:315,barmode:'stack',margin:{l:155,r:20,t:8,b:80},
+      xaxis:{title:{text:'Доля публикаций, %'},range:[0,100],gridcolor:'#e5eaf2'},yaxis:{autorange:'reversed',automargin:true},
+      legend:{orientation:'h',x:0,y:-.28,font:{size:15}}};
+  }
+  const bins = ['0','1','2','3-5','6+'];
+  const replies = present.filter(({g})=>g.some(r=>r[4]!==null)).map(({g,i})=>{
+    const valid=g.filter(r=>r[4]!==null), values=[0,0,0,0,0];
+    for(const r of valid) values[r[4]<=2?r[4]:r[4]<=5?3:4]++;
+    return {type:'bar',name:sources[i],x:bins,y:values.map(v=>100*v/valid.length),marker:{color:sourceColors[i]},
+      hovertemplate:'Ответов: %{x}<br>%{y:.1f}%<extra>%{fullData.name}</extra>'};
+  });
+  await Promise.all([
+    draw('tonePlot',toneTraces,toneLayout),
+    draw('repliesPlot',replies,{height:315,barmode:'group',margin:{l:55,r:15,t:8,b:80},
+      xaxis:{title:{text:'Ответов'},type:'category',categoryorder:'array',categoryarray:bins},
+      yaxis:{title:{text:'Доля, %'},range:[0,100],gridcolor:'#e5eaf2'}},'В выбранном источнике нет данных об ответах.')
+  ]);
+}
+
+async function topicCharts() {
+  const start=$('topicFrom').value||'2013-01', end=$('topicTo').value||'2023-12';
+  const sample=rows.filter(r=>r[0]<2&&r[1]>=start&&r[1]<=end);
+  const top = [0,1].map(i=>byCount(counts(sample.filter(r=>r[0]===i))).slice(0,10));
+  const upper=Math.max(8500,...top.flatMap(a=>a.map(v=>Math.ceil(v[1]/500)*500)));
+  const index=RESEARCH.topicDynamics.months.map((month,i)=>({month,i})).filter(({month})=>month>=start&&month<=end);
+  const topicNames={'united-states':'США','united-kingdom':'Великобритания','european-union':'Евросоюз','russian-federation':'Россия',
+    'game-of-thrones':'Game of Thrones','marvel-cinematic-universe':'Marvel','breaking-bad':'Breaking Bad','star-wars':'Star Wars'};
+  const jobs=[];
+  for(const [i,name] of sources.slice(0,2).entries()) {
+    jobs.push(draw(i===0?'topPoliticsPlot':'topMoviesPlot',top[i].length?[{
+      type:'bar',orientation:'h',x:top[i].map(r=>r[1]),y:top[i].map(r=>r[0]),width:.62,
+      text:top[i].map(r=>integer(r[1])),textposition:'outside',cliponaxis:false,marker:{color:sourceColors[i]},
+      hovertemplate:'%{y}<br>%{x} вопросов<extra></extra>'
+    }]:[],{height:340,showlegend:false,margin:{l:185,r:48,t:8,b:45},
+      xaxis:{title:{text:'Количество вопросов'},range:[0,upper],gridcolor:'#e5eaf2'},yaxis:{autorange:'reversed',automargin:true,tickfont:{size:15}}}));
+    const series=RESEARCH.topicDynamics.series[name];
+    jobs.push(draw(i===0?'dynamicsPoliticsPlot':'dynamicsMoviesPlot',index.length?series.map((line,j)=>({
+      type:'scatter',mode:'lines',name:topicNames[line.topic]||line.topic,
+      x:index.map(({month})=>month+'-01'),y:index.map(({i})=>line.share[i]),
+      customdata:index.map(({i})=>[line.questions[i],line.all_questions[i]]),
+      line:{color:RESEARCH.topicColors[j],width:2},connectgaps:false,
+      hovertemplate:'%{x|%m.%Y}<br>Доля: %{y:.2f}%<br>Вопросов: %{customdata[0]} из %{customdata[1]}<extra>%{fullData.name}</extra>'
+    })):[],{height:340,margin:{l:52,r:15,t:60,b:40},
+      xaxis:{type:'date',nticks:6,gridcolor:'#edf1f6',range:[start+'-01',end+'-28']},
+      yaxis:{title:{text:'Доля вопросов, %'},range:[0,100],dtick:25,gridcolor:'#e5eaf2'},
+      legend:{orientation:'h',x:0,y:1.23,entrywidth:.5,entrywidthmode:'fraction',font:{size:15}}}));
+  }
+  await Promise.all(jobs);
+}
+
+async function hypothesisCharts() {
+  const compare=DATA.comparisons.filter(r=>r.source!=='Bluesky').sort((a,b)=>sources.indexOf(a.source)-sources.indexOf(b.source));
+  const adjusted=DATA.adjusted.filter(r=>sources.slice(0,2).includes(r.comparison)).sort((a,b)=>sources.indexOf(a.comparison)-sources.indexOf(b.comparison));
+  const interaction=DATA.adjusted.find(r=>r.comparison==='Различие связи Politics / Movies & TV');
+  const grouped=[
+    {key:'neutral_pct',name:'Нейтральные',color:'#9197A3'},
+    {key:'emotional_pct',name:'Эмоциональные',color:'#275E9F'}
+  ].map(group=>({
+    type:'bar',name:group.name,x:compare.map(r=>r.source),y:compare.map(r=>r[group.key]),width:.28,
+    marker:{color:group.color},text:compare.map(r=>format(r[group.key],2)+'%'),textposition:'outside',
+    textfont:{size:15},cliponaxis:false,hovertemplate:'%{x}<br>%{y:.2f}%<extra>%{fullData.name}</extra>'
+  }));
+  const tones=[0,1,2].map(j=>({type:'bar',name:toneLabels[j],x:sources.slice(0,2),
+    y:sources.slice(0,2).map(s=>RESEARCH.stackActivity.find(r=>r.source===s&&r.roberta_sentiment===DATA.tones[j]).active_pct),
+    text:sources.slice(0,2).map(s=>format(RESEARCH.stackActivity.find(r=>r.source===s&&r.roberta_sentiment===DATA.tones[j]).active_pct,1)+'%'),
+    marker:{color:toneColors[j]},textposition:'outside',textfont:{size:15},cliponaxis:false,
+    hovertemplate:'%{x}<br>%{y:.2f}%<extra>%{fullData.name}</extra>'}));
+  const jobs=[
+    draw('stackComparePlot',grouped,{height:300,barmode:'group',margin:{l:55,r:20,t:20,b:80},
+      yaxis:{title:{text:'Вопросы с 3+ ответами, %'},range:[0,50],dtick:10,gridcolor:'#e5eaf2'},
+      legend:{orientation:'h',x:0,y:-.25,font:{size:15}}}),
+    draw('stackToneActivityPlot',tones,{height:300,barmode:'group',margin:{l:50,r:15,t:20,b:80},
+      yaxis:{title:{text:'Вопросы с 3+ ответами, %'},range:[0,50],gridcolor:'#e5eaf2'},legend:{orientation:'h',x:0,y:-.25,font:{size:15}}}),
+    draw('stackCIPlot',[{type:'scatter',mode:'markers+text',x:compare.map(r=>r.difference_pp),y:[0,1],customdata:compare.map(r=>r.source),
+      marker:{color:'#275E9F',size:10},error_x:{type:'data',symmetric:false,array:compare.map(r=>r.ci_high_pp-r.difference_pp),arrayminus:compare.map(r=>r.difference_pp-r.ci_low_pp),color:'#275E9F',thickness:2,width:5},
+      text:compare.map(r=>'+'+format(r.difference_pp,2)+' п.п.'),textposition:'top center',textfont:{size:15},cliponaxis:false,
+      hovertemplate:'%{customdata}<br>Разница: %{x:.2f} п.п.<extra></extra>'}],
+      {height:300,showlegend:false,margin:{l:110,r:25,t:25,b:65},
+        xaxis:{title:{text:'Разница долей, п.п.'},range:[-5,20],zeroline:true,zerolinecolor:'#9197A3',gridcolor:'#e5eaf2'},
+        yaxis:{tickvals:[0,1],ticktext:compare.map(r=>r.source),range:[1.5,-.5],automargin:true,zeroline:false}}),
+    draw('adjustedPlot',[{
+      type:'scatter',mode:'markers+text',x:adjusted.map(r=>r.odds_ratio),y:[0,1],
+      text:adjusted.map(r=>format(r.odds_ratio,3)),textposition:'top center',textfont:{size:15},cliponaxis:false,
+      customdata:adjusted.map(r=>[r.comparison,format(r.ci_low,3),format(r.ci_high,3)]),
+      marker:{color:'#275E9F',size:11},
+      error_x:{type:'data',symmetric:false,array:adjusted.map(r=>r.ci_high-r.odds_ratio),arrayminus:adjusted.map(r=>r.odds_ratio-r.ci_low),color:'#275E9F',thickness:2,width:5},
+      hovertemplate:'%{customdata[0]}<br>OR: %{text}<br>95% интервал: %{customdata[1]} - %{customdata[2]}<extra></extra>'
+    }],{height:280,showlegend:false,margin:{l:110,r:25,t:25,b:55},
+      xaxis:{title:{text:'Отношение шансов (OR)'},range:[.75,2.25],tickvals:[.75,1,1.25,1.5,1.75,2,2.25],ticktext:['0,75','1','1,25','1,5','1,75','2','2,25'],gridcolor:'#e5eaf2'},
+      yaxis:{tickvals:[0,1],ticktext:adjusted.map(r=>r.comparison),range:[1.5,-.5],automargin:true,zeroline:false},
+      shapes:[{type:'line',xref:'x',x0:1,x1:1,yref:'paper',y0:0,y1:1,line:{color:'#9197A3',width:1.5,dash:'dash'}}]}),
+    draw('interactionPlot',[{
+      type:'scatter',mode:'markers+text',x:[interaction.odds_ratio],y:[0],text:[format(interaction.odds_ratio,3)],
+      textposition:'top center',textfont:{size:15},cliponaxis:false,marker:{color:'#0198AF',size:12},
+      error_x:{type:'data',symmetric:false,array:[interaction.ci_high-interaction.odds_ratio],arrayminus:[interaction.odds_ratio-interaction.ci_low],color:'#0198AF',thickness:2,width:6},
+      customdata:[[format(interaction.ci_low,3),format(interaction.ci_high,3)]],
+      hovertemplate:'Отношение OR: %{text}<br>95% интервал: %{customdata[0]} - %{customdata[1]}<extra></extra>'
+    }],{height:280,showlegend:false,margin:{l:40,r:25,t:25,b:55},
+      xaxis:{title:{text:'OR Politics / OR Movies & TV'},range:[.75,2.25],tickvals:[.75,1,1.25,1.5,1.75,2,2.25],ticktext:['0,75','1','1,25','1,5','1,75','2','2,25'],gridcolor:'#e5eaf2'},
+      yaxis:{range:[.75,-.75],showticklabels:false,showgrid:false,zeroline:false},
+      shapes:[{type:'line',xref:'x',x0:1,x1:1,yref:'paper',y0:0,y1:1,line:{color:'#9197A3',width:1.5,dash:'dash'}}]})
+  ];
+  const vader=sources.slice(0,2).map(source=>RESEARCH.vaderSensitivity.find(row=>row.source===source));
+  jobs.push(draw('vaderComparePlot',['RoBERTa','VADER'].map((method,i)=>({
+    type:'bar',name:method,x:vader.map(row=>row.source),y:vader.map(row=>row[method]),width:.28,
+    marker:{color:i?'#0198AF':'#275E9F'},text:vader.map(row=>signed(row[method])),textposition:'outside',
+    textfont:{size:15},cliponaxis:false,hovertemplate:'%{x}<br>Разница: %{y:.2f} п.п.<extra>%{fullData.name}</extra>'
+  })),{height:300,barmode:'group',margin:{l:55,r:20,t:20,b:80},
+    yaxis:{title:{text:'Разница долей, п.п.'},range:[0,20],dtick:5,gridcolor:'#e5eaf2'},
+    legend:{orientation:'h',x:0,y:-.25,font:{size:15}}}));
+  for(const i of [0,1]) {
+    const map=new Map();
+    for(const row of rows.filter(r=>r[0]===i)) for(const tag of row[7]) {if(!map.has(tag))map.set(tag,[]);map.get(tag).push(row);}
+    const selected=[...map].map(([tag,list])=>({tag,s:stats(list)})).filter(({s})=>Math.min(...s.n)>=30)
+      .sort((a,b)=>(b.s.n[0]+b.s.n[1])-(a.s.n[0]+a.s.n[1])).slice(0,8).sort((a,b)=>b.s.diff-a.s.diff);
+    jobs.push(draw(i===0?'topicPoliticsPlot':'topicMoviesPlot',[{type:'bar',orientation:'h',y:selected.map(r=>r.tag),x:selected.map(r=>r.s.diff),
+      width:.6,
+      marker:{color:selected.map(r=>r.s.diff>=0?sourceColors[0]:toneColors[0])},hovertemplate:'%{y}<br>%{x:.2f} п.п.<extra></extra>'}],
+      {height:345,showlegend:false,margin:{l:180,r:75,t:30,b:55},
+        xaxis:{title:{text:'Разница долей, п.п.'},range:[-5,20],zeroline:true,zerolinecolor:'#9197A3',gridcolor:'#e5eaf2'},
+        yaxis:{autorange:'reversed',automargin:true,tickfont:{size:15}},
+        annotations:selected.map(r=>({xref:'paper',x:1.035,y:r.tag,text:signed(r.s.diff),xanchor:'left',showarrow:false,font:{size:15,color:r.s.diff>=0?'#233E76':toneColors[0]}}))
+      }));
+  }
+  const blue=DATA.comparisons.find(r=>r.source==='Bluesky');
+  const blueValues=[blue.neutral_pct,blue.emotional_pct];
+  jobs.push(draw('blueComparePlot',[{type:'bar',orientation:'h',y:['Нейтральные','Эмоциональные'],x:blueValues,width:.4,
+    marker:{color:['#9197A3','#275E9F']},text:blueValues.map(v=>format(v,2)+'%'),textposition:'outside',cliponaxis:false,
+    hovertemplate:'%{y}<br>%{text}<extra></extra>'}],{height:235,showlegend:false,margin:{l:130,r:45,t:15,b:45},
+      xaxis:{title:{text:'Посты с ответами, %'},range:[0,50],gridcolor:'#e5eaf2'},yaxis:{autorange:'reversed',automargin:true}}));
+  const heat=RESEARCH.matchedHeatmap;
+  const common=heat.y.map((name,i)=>({name,values:heat.z[i],labels:heat.labels[i]})).filter(row=>row.values.every(value=>value!==null));
+  const annotations=[];
+  for(const row of common)for(let j=0;j<heat.x.length;j++)annotations.push({x:heat.x[j],y:row.name,
+    text:row.labels[j],showarrow:false,font:{size:15,color:Math.abs(row.values[j])>heat.limit*.65?'#fff':'#233E76'}});
+  jobs.push(draw('matchedHeatmapPlot',[{type:'heatmap',x:heat.x,y:common.map(row=>row.name),z:common.map(row=>row.values),zmin:-heat.limit,zmax:heat.limit,
+    colorscale:[[0,'#DD4B42'],[.5,'#fff'],[1,'#275E9F']],xgap:2,ygap:2,
+    colorbar:{title:{text:'п.п.',side:'top',font:{size:15}},thickness:10,len:.9,tickfont:{size:15}},
+    hovertemplate:'%{y}<br>%{x}: %{z:.2f} п.п.<extra></extra>',hoverongaps:false}],
+    {height:340,margin:{l:115,r:50,t:35,b:25},plot_bgcolor:'#e5eaf2',annotations,
+      xaxis:{side:'top',tickfont:{size:15},showgrid:false},yaxis:{autorange:'reversed',tickfont:{size:15},showgrid:false},showlegend:false}));
+  await Promise.all(jobs);
+}
+
+async function reactionsCharts() {
+  const sms=rows.filter(r=>r[0]===3);
+  await Promise.all([5,6].map((column,i)=>{
+    const values=[0,1,2].map(t=>{const part=sms.filter(r=>r[2]===t&&r[column]!==null);return part.reduce((sum,r)=>sum+r[column],0)/part.length;});
+    return draw(i===0?'likesPlot':'repostsPlot',[{type:'bar',x:toneLabels,y:values,width:.48,
+      marker:{color:toneColors},text:values.map(v=>format(v,1)),textposition:'outside',cliponaxis:false,
+      hovertemplate:'%{x}<br>Среднее: %{y:.2f}<extra></extra>'}],
+      {height:300,showlegend:false,margin:{l:55,r:20,t:25,b:50},yaxis:{title:{text:'На публикацию'},range:[0,50],gridcolor:'#e5eaf2'},xaxis:{tickfont:{size:15}}});
+  }));
+}
+
+async function drawMLComparison() {
+  const models = mlResults.filter(row => row[2] !== null);
+  const names = models.map(row => row[0]);
+  const positions = models.map((_, i) => i);
+  const narrow = document.getElementById('mlPlot').clientWidth < 700;
+  const annotations = models.map((row, i) => ({
+    xref: 'paper', x: 1.03, yref: 'y', y: i,
+    text: '<b>+' + format(row[2] - row[1], 4) + '</b>',
+    showarrow: false, xanchor: 'left', font: {size: 15, color: '#233E76'}
+  }));
+  annotations.push({
+    xref: 'paper', x: 1.03, yref: 'paper', y: 1.12,
+    text: 'Прирост', showarrow: false, xanchor: 'left',
+    font: {size: 15, color: '#233E76'}
+  });
+  return draw('mlPlot', [
+    {
+      type: 'scatter', mode: 'lines', showlegend: false, hoverinfo: 'skip',
+      x: models.flatMap(row => [row[1], row[2], null]),
+      y: positions.flatMap(i => [i, i, null]),
+      line: {color: '#4DC6C5', width: 5}
+    },
+    {
+      type: 'scatter', mode: 'markers+text', name: 'Без тональности',
+      x: models.map(row => row[1]), y: positions, customdata: names,
+      marker: {size: 13, color: '#fff', line: {color: '#275E9F', width: 3}},
+      text: models.map(row => format(row[1], 4)), textposition: 'bottom left',
+      textfont: {size: 15, color: '#233E76'}, cliponaxis: false,
+      hovertemplate: '%{customdata}<br>Macro-F1: %{text}<extra>%{fullData.name}</extra>'
+    },
+    {
+      type: 'scatter', mode: 'markers+text', name: 'С тональностью',
+      x: models.map(row => row[2]), y: positions, customdata: names,
+      marker: {size: 14, color: '#0198AF', line: {color: '#fff', width: 1}},
+      text: models.map(row => format(row[2], 4)), textposition: 'top right',
+      textfont: {size: 15, color: '#233E76'}, cliponaxis: false,
+      hovertemplate: '%{customdata}<br>Macro-F1: %{text}<extra>%{fullData.name}</extra>'
+    }
+  ], {
+    height: 315, font: {family: 'Arial, sans-serif', size: 15, color: '#233E76'},
+    margin: {l: narrow ? 145 : 170, r: 95, t: 58, b: 48},
+    xaxis: {
+      title:{text:'Macro-F1'}, range: [0.55, 0.61], fixedrange: true,
+      tickvals: [0.55, 0.56, 0.57, 0.58, 0.59, 0.60, 0.61],
+      ticktext: ['0,55', '0,56', '0,57', '0,58', '0,59', '0,60', '0,61'],
+      gridcolor: '#e5eaf2', zeroline: false
+    },
+    yaxis: {
+      tickvals: positions, ticktext: names, range: [2.5, -0.5],
+      showgrid: false, zeroline: false, fixedrange: true, automargin: true
+    },
+    legend: {orientation: 'h', x: 0, y: 1.22, font: {size: 15}},
+    annotations
+  });
+}
+
+
+const pageOrder = ['overview','data','topics','hypothesis','reactions','forecast','pipeline'];
+const pageNames = ['О проекте','Данные','Темы и события','Гипотеза','Лайки и репосты','Модели','Pipeline'];
+let currentPage = 'overview';
+let pageTransition = 0;
+async function resizeVisible(){
+  const transition=pageTransition;
+  const page=currentPage;
+  await new Promise(resolve=>requestAnimationFrame(resolve));
+  if(transition!==pageTransition)return;
+  const plots=[...$('page-'+page).querySelectorAll('.plot.js-plotly-plot')]
+    .filter(element=>element.getBoundingClientRect().width>0&&element.offsetHeight>0);
+  await Promise.all(plots.map(element=>Plotly.Plots.resize(element).catch(()=>{})));
+}
+async function render(){
+  window.dashboardReady=false;
+  const selected=overviewRows(baseRows());
+  $('filterStatus').textContent='Публикаций: '+integer(selected.length);
+  await overview(selected);
+  if(currentPage==='data')await resizeVisible();
+  window.dashboardReady=true;
+}
+$('source').addEventListener('change',()=>{
+  const [start,end]=$('source').value==='all'?[minMonth,maxMonth]:bounds[Number($('source').value)];
+  for(const id of ['from','to']){$(id).min=start;$(id).max=end;}
+  $('from').value=start;$('to').value=end;
+  refreshTopics();render();
+});
+for(const id of ['from','to'])$(id).addEventListener('change',()=>{refreshTopics();render();});
+for(const id of ['topic','tone','activity'])$(id).addEventListener('change',render);
+$('reset').addEventListener('click',()=>{
+  $('source').value='all';$('from').value=minMonth;$('to').value=maxMonth;
+  for(const id of ['from','to']){$(id).min=minMonth;$(id).max=maxMonth;}
+  $('topic').value='';$('tone').value='all';$('activity').value='all';refreshTopics();render();
+});
+for(const id of ['topicFrom','topicTo'])$(id).addEventListener('change',topicCharts);
+$('topicReset').addEventListener('click',()=>{$('topicFrom').value='2013-01';$('topicTo').value='2023-12';topicCharts();});
+
+async function fixedCharts(page){
+  if(page==='topics') await Promise.all([
+    topicCharts(),
+    draw('eventsPlot',[
+      {type:'bar',name:'До события',x:eventResults.map(r=>r[0]),y:eventResults.map(r=>r[1]),marker:{color:'#4DC6C5'},text:eventResults.map(r=>format(r[1],1)),textposition:'outside'},
+      {type:'bar',name:'Месяц события',x:eventResults.map(r=>r[0]),y:eventResults.map(r=>r[2]),marker:{color:'#275E9F'},text:eventResults.map(r=>format(r[2],0)),textposition:'outside'}
+    ],{height:310,barmode:'group',yaxis:{title:{text:'Вопросов в месяц'},range:[0,155],gridcolor:'#e5eaf2'},margin:{l:55,r:20,t:20,b:85},xaxis:{tickvals:eventResults.map(r=>r[0]),ticktext:['Brexit:<br>решение суда','Avengers:<br>Endgame','Финал<br>Game of Thrones'],tickfont:{size:15}}}),
+    draw('eventActivityPlot',[
+      {type:'bar',name:'До события',x:eventResults.map(r=>r[0]),y:eventResults.map(r=>r[5]),marker:{color:'#4DC6C5'},text:eventResults.map(r=>format(r[5],1)+'%'),textposition:'outside',cliponaxis:false},
+      {type:'bar',name:'Месяц события',x:eventResults.map(r=>r[0]),y:eventResults.map(r=>r[6]),marker:{color:'#275E9F'},text:eventResults.map(r=>format(r[6],1)+'%'),textposition:'outside',cliponaxis:false}
+    ],{height:310,barmode:'group',yaxis:{title:{text:'Вопросы с 3+ ответами, %'},range:[0,50],dtick:10,gridcolor:'#e5eaf2'},margin:{l:55,r:20,t:20,b:85},xaxis:{tickvals:eventResults.map(r=>r[0]),ticktext:['Brexit:<br>решение суда','Avengers:<br>Endgame','Финал<br>Game of Thrones'],tickfont:{size:15}}})
+  ]);
+  if(page==='hypothesis') await hypothesisCharts();
+  if(page==='reactions') await reactionsCharts();
+  if(page==='forecast') await Promise.all([
+    drawMLComparison(),
+    draw('confusionPlot',[{type:'heatmap',z:confusion,x:['0-2 ответа','3+ ответа'],y:['0-2 ответа','3+ ответа'],
+      colorscale:[[0,'#fff'],[1,'#275E9F']],showscale:false,text:confusion.map(row=>row.map(String)),texttemplate:'%{text}',textfont:{size:22},
+      hovertemplate:'Реальный класс: %{y}<br>Прогноз: %{x}<br>Вопросов: %{z}<extra></extra>'}],
+      {height:315,xaxis:{title:{text:'Прогноз модели'}},yaxis:{title:{text:'Реальный класс'},autorange:'reversed'},margin:{l:105,r:20,t:15,b:65},showlegend:false})
+  ]);
+}
+async function openPage(page,scroll=true){
+  const index=pageOrder.indexOf(page);
+  if(index<0)return;
+  const transition=++pageTransition;
+  const panel=$('page-'+page);
+  panel.classList.add('is-rendering');
+  panel.setAttribute('aria-busy','true');
+  window.pageReady=false;currentPage=page;
+  for(const element of document.querySelectorAll('.page')) element.hidden=element.id!=='page-'+page;
+  for(const element of document.querySelectorAll('.tab')) {
+    const active=element.dataset.page===page;element.classList.toggle('active',active);
+    element.setAttribute('aria-selected',String(active));element.tabIndex=active?0:-1;
+  }
+  $('prevPage').disabled=index===0;
+  $('prevPage').textContent=index?'← '+pageNames[index-1]:'Назад';
+  $('nextPage').textContent=index===pageOrder.length-1?'К началу ↑':'Далее: '+pageNames[index+1]+' →';
+  if(scroll)window.scrollTo({top:0,behavior:'instant'});
+  await fixedCharts(page);
+  if(transition!==pageTransition)return;
+  await resizeVisible();
+  if(transition!==pageTransition)return;
+  if(scroll)window.scrollTo({top:0,behavior:'instant'});
+  panel.classList.remove('is-rendering');
+  panel.setAttribute('aria-busy','false');
+  window.pageReady=true;
+}
+for(const element of document.querySelectorAll('[data-page]'))element.addEventListener('click',()=>openPage(element.dataset.page));
+$('prevPage').addEventListener('click',()=>openPage(pageOrder[pageOrder.indexOf(currentPage)-1]));
+$('nextPage').addEventListener('click',()=>openPage(pageOrder[(pageOrder.indexOf(currentPage)+1)%pageOrder.length]));
+for(const element of document.querySelectorAll('details'))element.addEventListener('toggle',resizeVisible);
+document.addEventListener('keydown',event=>{
+  if(event.target.closest('input,select,textarea,summary')||$('graphDialog').open)return;
+  const index=pageOrder.indexOf(currentPage);
+  if(event.key==='ArrowRight'&&index<pageOrder.length-1){event.preventDefault();openPage(pageOrder[index+1]);}
+  if(event.key==='ArrowLeft'&&index>0){event.preventDefault();openPage(pageOrder[index-1]);}
+});
+$('graphExpand').addEventListener('click',()=>{
+  if(!$('graphLarge').firstChild){const image=$('pipelineImage').cloneNode();image.removeAttribute('id');image.removeAttribute('class');$('graphLarge').append(image);}
+  $('graphDialog').showModal();
+});
+$('graphClose').addEventListener('click',()=>$('graphDialog').close());
+refreshTopics();fixedResults();openPage('overview',false);render();
+</script></body></html>

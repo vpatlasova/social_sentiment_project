@@ -1,0 +1,141 @@
+﻿community,stack_tag,search_topic,month_start,pages,pagination_status,received,in_requested_period,unique_in_period,api_seconds
+Politics,united-states,United States,2023-02-01,1,Пустая страница,0,0,0,1.3909243999514729
+Politics,united-states,United States,2023-03-01,1,Пустая страница,0,0,0,0.8398919999599457
+Politics,united-states,United States,2023-04-01,1,Пустая страница,0,0,0,0.7601900999434292
+Politics,united-states,United States,2023-05-01,1,Пустая страница,0,0,0,0.7248476999811828
+Politics,united-states,United States,2023-06-01,1,HTTP 403,90,90,90,0.7815155999269336
+Politics,united-states,United States,2023-07-01,1,HTTP 403,94,94,94,1.1967988999094814
+Politics,united-states,United States,2023-08-01,1,HTTP 403,98,98,98,0.8466981998644769
+Politics,united-states,United States,2023-09-01,1,HTTP 403,98,98,98,0.8191263000480831
+Politics,united-states,United States,2023-10-01,1,HTTP 403,94,94,94,1.1640246000606567
+Politics,united-states,United States,2023-11-01,1,HTTP 403,97,97,97,1.1339483000338078
+Politics,united-states,United States,2023-12-01,1,HTTP 403,93,93,93,0.7249026000499725
+Politics,united-states,United States,2024-01-01,1,HTTP 403,91,91,91,1.1872688999865204
+Politics,united-states,United States,2024-02-01,1,HTTP 403,92,92,92,1.1242819000035524
+Politics,united-states,United States,2024-03-01,1,HTTP 403,88,88,88,1.1460792000871152
+Politics,israel,Israel,2023-02-01,1,Пустая страница,0,0,0,0.43948389985598624
+Politics,israel,Israel,2023-03-01,1,Пустая страница,0,0,0,0.7704476998187602
+Politics,israel,Israel,2023-04-01,1,Пустая страница,0,0,0,0.7491444998886436
+Politics,israel,Israel,2023-05-01,1,Пустая страница,0,0,0,0.7141241999343038
+Politics,israel,Israel,2023-06-01,1,Нет следующей страницы,17,17,17,0.5042592999525368
+Politics,israel,Israel,2023-07-01,1,HTTP 403,98,98,98,0.6893875000532717
+Politics,israel,Israel,2023-08-01,1,HTTP 403,95,95,95,1.0965613001026213
+Politics,israel,Israel,2023-09-01,1,HTTP 403,96,96,96,0.6613991998601705
+Politics,israel,Israel,2023-10-01,1,HTTP 403,88,88,88,0.6000518000219017
+Politics,israel,Israel,2023-11-01,1,HTTP 403,91,91,91,0.6510710001457483
+Politics,israel,Israel,2023-12-01,1,HTTP 403,92,92,92,1.0497781001031399
+Politics,israel,Israel,2024-01-01,1,HTTP 403,79,79,79,0.6782609999645501
+Politics,israel,Israel,2024-02-01,1,HTTP 403,89,89,89,1.067342200083658
+Politics,israel,Israel,2024-03-01,1,HTTP 403,88,87,87,1.0062095997855067
+Politics,china,China,2023-02-01,1,Нет следующей страницы,1,1,1,0.4545255999546498
+Politics,china,China,2023-03-01,1,Пустая страница,0,0,0,0.4312481000088155
+Politics,china,China,2023-04-01,1,Нет следующей страницы,1,1,1,0.7699069001246244
+Politics,china,China,2023-05-01,1,Нет следующей страницы,1,1,1,0.7287751999683678
+Politics,china,China,2023-06-01,1,Нет следующей страницы,60,60,60,1.0793790000025183
+Politics,china,China,2023-07-01,1,HTTP 403,97,97,97,1.7124948999844491
+Politics,china,China,2023-08-01,1,HTTP 403,95,95,95,1.0849783001467586
+Politics,china,China,2023-09-01,1,HTTP 403,97,97,97,2.1382180000655353
+Politics,china,China,2023-10-01,1,HTTP 403,99,99,99,1.1226390001829714
+Politics,china,China,2023-11-01,1,HTTP 403,94,94,94,1.1319120000116527
+Politics,china,China,2023-12-01,1,HTTP 403,98,98,98,1.1396737999748439
+Politics,china,China,2024-01-01,1,HTTP 403,98,98,98,0.7319829999469221
+Politics,china,China,2024-02-01,1,HTTP 403,88,88,88,0.7147602001205087
+Politics,china,China,2024-03-01,1,HTTP 403,85,85,85,0.6797712999396026
+Politics,russian-federation,Russia,2023-02-01,1,Пустая страница,0,0,0,0.7449775000568479
+Politics,russian-federation,Russia,2023-03-01,1,Пустая страница,0,0,0,0.770277600036934
+Politics,russian-federation,Russia,2023-04-01,1,Пустая страница,0,0,0,0.7096011000685394
+Politics,russian-federation,Russia,2023-05-01,1,Пустая страница,0,0,0,0.792262899922207
+Politics,russian-federation,Russia,2023-06-01,1,Нет следующей страницы,67,67,67,0.7456296000164002
+Politics,russian-federation,Russia,2023-07-01,1,HTTP 403,100,100,100,1.2169001998845488
+Politics,russian-federation,Russia,2023-08-01,1,HTTP 403,98,98,98,1.0208539001177996
+Politics,russian-federation,Russia,2023-09-01,1,HTTP 403,94,94,94,1.1939442998263985
+Politics,russian-federation,Russia,2023-10-01,1,HTTP 403,95,95,95,1.0480314998421818
+Politics,russian-federation,Russia,2023-11-01,1,HTTP 403,98,98,98,1.076252199942246
+Politics,russian-federation,Russia,2023-12-01,1,HTTP 403,86,86,86,0.6128575999755412
+Politics,russian-federation,Russia,2024-01-01,1,HTTP 403,89,89,89,1.0523918000981212
+Politics,russian-federation,Russia,2024-02-01,1,HTTP 403,90,90,90,1.0964863998815417
+Politics,russian-federation,Russia,2024-03-01,1,HTTP 403,84,84,84,1.038042200030759
+Politics,ukraine,Ukraine,2023-02-01,1,Пустая страница,0,0,0,0.4248013000469655
+Politics,ukraine,Ukraine,2023-03-01,1,Пустая страница,0,0,0,0.7325108000077307
+Politics,ukraine,Ukraine,2023-04-01,1,Пустая страница,0,0,0,0.7357900000642985
+Politics,ukraine,Ukraine,2023-05-01,1,Пустая страница,0,0,0,0.7537229999434203
+Politics,ukraine,Ukraine,2023-06-01,1,HTTP 403,93,93,93,1.0533268998842686
+Politics,ukraine,Ukraine,2023-07-01,1,HTTP 403,100,100,100,1.3094468000344932
+Politics,ukraine,Ukraine,2023-08-01,1,HTTP 403,100,100,100,1.06616079993546
+Politics,ukraine,Ukraine,2023-09-01,1,HTTP 403,96,96,96,0.5947559999767691
+Politics,ukraine,Ukraine,2023-10-01,1,HTTP 403,99,99,99,1.1835723998956382
+Politics,ukraine,Ukraine,2023-11-01,1,HTTP 403,96,96,96,1.2381951999850571
+Politics,ukraine,Ukraine,2023-12-01,1,HTTP 403,89,89,89,1.0948629998601973
+Politics,ukraine,Ukraine,2024-01-01,1,HTTP 403,92,92,92,0.5840572998858988
+Politics,ukraine,Ukraine,2024-02-01,1,HTTP 403,91,91,91,1.107925800140947
+Politics,ukraine,Ukraine,2024-03-01,1,HTTP 403,83,83,83,1.0362191998865455
+Movies & TV,marvel-cinematic-universe,Marvel,2023-02-01,1,Нет следующей страницы,1,1,1,0.7372771000955254
+Movies & TV,marvel-cinematic-universe,Marvel,2023-03-01,1,Пустая страница,0,0,0,0.7371646000538021
+Movies & TV,marvel-cinematic-universe,Marvel,2023-04-01,1,Пустая страница,0,0,0,0.4138915999792516
+Movies & TV,marvel-cinematic-universe,Marvel,2023-05-01,1,Пустая страница,0,0,0,0.7036121999844909
+Movies & TV,marvel-cinematic-universe,Marvel,2023-06-01,1,Нет следующей страницы,80,80,80,1.0179198998957872
+Movies & TV,marvel-cinematic-universe,Marvel,2023-07-01,1,HTTP 403,97,97,97,0.6545214001089334
+Movies & TV,marvel-cinematic-universe,Marvel,2023-08-01,1,HTTP 403,97,97,97,0.8337471999693662
+Movies & TV,marvel-cinematic-universe,Marvel,2023-09-01,1,HTTP 403,96,96,96,1.0996399999130517
+Movies & TV,marvel-cinematic-universe,Marvel,2023-10-01,1,HTTP 403,97,97,97,1.1390640998724848
+Movies & TV,marvel-cinematic-universe,Marvel,2023-11-01,1,HTTP 403,96,96,96,1.0624295000452548
+Movies & TV,marvel-cinematic-universe,Marvel,2023-12-01,1,HTTP 403,96,96,96,1.0419501999858767
+Movies & TV,marvel-cinematic-universe,Marvel,2024-01-01,1,HTTP 403,96,96,96,1.1861549001187086
+Movies & TV,marvel-cinematic-universe,Marvel,2024-02-01,1,HTTP 403,95,95,95,0.7619488001801074
+Movies & TV,marvel-cinematic-universe,Marvel,2024-03-01,1,HTTP 403,93,93,93,1.0553554000798613
+Movies & TV,la-confidential,L.A. Confidential,2023-02-01,1,Пустая страница,0,0,0,0.4468362000770867
+Movies & TV,la-confidential,L.A. Confidential,2023-03-01,1,Пустая страница,0,0,0,0.7280495001468807
+Movies & TV,la-confidential,L.A. Confidential,2023-04-01,1,Пустая страница,0,0,0,0.8349445001222193
+Movies & TV,la-confidential,L.A. Confidential,2023-05-01,1,Пустая страница,0,0,0,0.7202190000098199
+Movies & TV,la-confidential,L.A. Confidential,2023-06-01,1,Пустая страница,0,0,0,0.41525580012239516
+Movies & TV,la-confidential,L.A. Confidential,2023-07-01,1,Нет следующей страницы,8,8,8,0.7622360999230295
+Movies & TV,la-confidential,L.A. Confidential,2023-08-01,1,Нет следующей страницы,12,12,12,0.7728287000209093
+Movies & TV,la-confidential,L.A. Confidential,2023-09-01,1,Нет следующей страницы,18,18,18,0.46870579989627004
+Movies & TV,la-confidential,L.A. Confidential,2023-10-01,1,Нет следующей страницы,8,8,8,0.41820840002037585
+Movies & TV,la-confidential,L.A. Confidential,2023-11-01,1,Нет следующей страницы,17,17,17,0.49921669997274876
+Movies & TV,la-confidential,L.A. Confidential,2023-12-01,1,Нет следующей страницы,36,36,36,0.5770125999115407
+Movies & TV,la-confidential,L.A. Confidential,2024-01-01,1,Нет следующей страницы,17,17,17,0.7456656000576913
+Movies & TV,la-confidential,L.A. Confidential,2024-02-01,1,Нет следующей страницы,13,13,13,0.49685350013896823
+Movies & TV,la-confidential,L.A. Confidential,2024-03-01,1,Нет следующей страницы,20,20,20,0.4847943999338895
+Movies & TV,oppenheimer,Oppenheimer,2023-02-01,1,Пустая страница,0,0,0,0.4423831000458449
+Movies & TV,oppenheimer,Oppenheimer,2023-03-01,1,Пустая страница,0,0,0,0.8272516999859363
+Movies & TV,oppenheimer,Oppenheimer,2023-04-01,1,Пустая страница,0,0,0,0.4310022999998182
+Movies & TV,oppenheimer,Oppenheimer,2023-05-01,1,Пустая страница,0,0,0,0.4458011998794973
+Movies & TV,oppenheimer,Oppenheimer,2023-06-01,1,Нет следующей страницы,49,49,49,0.6292332001030445
+Movies & TV,oppenheimer,Oppenheimer,2023-07-01,1,HTTP 403,93,93,93,1.005361800082028
+Movies & TV,oppenheimer,Oppenheimer,2023-08-01,1,HTTP 403,96,96,96,1.0008535999804735
+Movies & TV,oppenheimer,Oppenheimer,2023-09-01,1,HTTP 403,95,95,95,0.7688438000623137
+Movies & TV,oppenheimer,Oppenheimer,2023-10-01,1,HTTP 403,98,98,98,0.6958685000427067
+Movies & TV,oppenheimer,Oppenheimer,2023-11-01,1,HTTP 403,98,98,98,0.7606222000904381
+Movies & TV,oppenheimer,Oppenheimer,2023-12-01,1,HTTP 403,98,98,98,1.089836300117895
+Movies & TV,oppenheimer,Oppenheimer,2024-01-01,1,HTTP 403,93,93,93,1.0842065000906587
+Movies & TV,oppenheimer,Oppenheimer,2024-02-01,1,HTTP 403,94,94,94,1.057477200170979
+Movies & TV,oppenheimer,Oppenheimer,2024-03-01,1,HTTP 403,91,91,91,1.1304295000154525
+Movies & TV,breaking-bad,Breaking Bad,2023-02-01,1,Пустая страница,0,0,0,0.7259821998886764
+Movies & TV,breaking-bad,Breaking Bad,2023-03-01,1,Пустая страница,0,0,0,0.39685180014930665
+Movies & TV,breaking-bad,Breaking Bad,2023-04-01,1,Пустая страница,0,0,0,0.6885701999999583
+Movies & TV,breaking-bad,Breaking Bad,2023-05-01,1,Пустая страница,0,0,0,0.7803652998991311
+Movies & TV,breaking-bad,Breaking Bad,2023-06-01,1,Нет следующей страницы,11,11,11,0.8269605999812484
+Movies & TV,breaking-bad,Breaking Bad,2023-07-01,1,HTTP 403,98,98,98,1.1117440001107752
+Movies & TV,breaking-bad,Breaking Bad,2023-08-01,1,HTTP 403,93,93,93,1.162532800110057
+Movies & TV,breaking-bad,Breaking Bad,2023-09-01,1,HTTP 403,96,96,96,0.7648560998495668
+Movies & TV,breaking-bad,Breaking Bad,2023-10-01,1,HTTP 403,94,94,94,1.0577020000200719
+Movies & TV,breaking-bad,Breaking Bad,2023-11-01,1,HTTP 403,97,97,97,0.749888899968937
+Movies & TV,breaking-bad,Breaking Bad,2023-12-01,1,HTTP 403,91,91,91,1.0591247999109328
+Movies & TV,breaking-bad,Breaking Bad,2024-01-01,1,HTTP 403,91,91,91,0.7392928001936525
+Movies & TV,breaking-bad,Breaking Bad,2024-02-01,1,HTTP 403,90,90,90,1.1433367999270558
+Movies & TV,breaking-bad,Breaking Bad,2024-03-01,1,HTTP 403,93,93,93,1.0969681998249143
+Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,2023-02-01,1,Пустая страница,0,0,0,0.41094799991697073
+Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,2023-03-01,1,Пустая страница,0,0,0,0.7380257998593152
+Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,2023-04-01,1,Пустая страница,0,0,0,0.7118846999946982
+Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,2023-05-01,1,Пустая страница,0,0,0,0.7484293000306934
+Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,2023-06-01,1,Нет следующей страницы,1,1,1,0.7908876999281347
+Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,2023-07-01,1,Нет следующей страницы,37,37,37,0.9564589001238346
+Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,2023-08-01,1,Нет следующей страницы,45,45,45,0.9936291999183595
+Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,2023-09-01,1,Нет следующей страницы,46,46,46,1.0054623000323772
+Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,2023-10-01,1,HTTP 403,99,99,99,1.0799483000300825
+Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,2023-11-01,1,Нет следующей страницы,67,67,67,0.9829027999658138
+Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,2023-12-01,1,Нет следующей страницы,51,51,51,1.0379757001064718
+Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,2024-01-01,1,Нет следующей страницы,37,37,37,0.9818187998607755
+Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,2024-02-01,1,Нет следующей страницы,40,40,40,0.9651224000845104
+Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,2024-03-01,1,Нет следующей страницы,54,54,54,0.9604134999681264

@@ -1,0 +1,2 @@
+﻿source,n_neutral,n_emotional,active_neutral,active_emotional,neutral_pct,emotional_pct,difference_pp,ci_low_pp,ci_high_pp,p_value
+Bluesky,3087,3786,953,1454,30.871396177518626,38.404648705758056,7.533252528239426,5.276576970278981,9.771665880850973,7.41380540575624e-11

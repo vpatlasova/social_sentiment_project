@@ -1,0 +1,21 @@
+﻿platform_group,community,tag,search_topic,n_neutral,n_emotional,active_neutral,active_emotional,neutral_pct,emotional_pct,difference_pp,enough_posts
+Bluesky,Movies & TV,breaking-bad,Breaking Bad,305.0,499.0,106.0,211.0,34.75409836065574,42.28456913827655,7.530470777620813,True
+Bluesky,Movies & TV,la-confidential,L.A. Confidential,89.0,58.0,35.0,27.0,39.325842696629216,46.55172413793103,7.225881441301816,True
+Bluesky,Movies & TV,marvel-cinematic-universe,Marvel,337.0,512.0,121.0,206.0,35.90504451038576,40.234375,4.329330489614243,True
+Bluesky,Movies & TV,oppenheimer,Oppenheimer,375.0,471.0,135.0,154.0,36.0,32.696390658174096,-3.3036093418259043,True
+Bluesky,Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,223.0,224.0,80.0,103.0,35.874439461883405,45.982142857142854,10.107703395259449,True
+Bluesky,Politics,china,China,435.0,407.0,136.0,151.0,31.264367816091955,37.1007371007371,5.836369284645144,True
+Bluesky,Politics,israel,Israel,252.0,540.0,89.0,237.0,35.317460317460316,43.888888888888886,8.57142857142857,True
+Bluesky,Politics,russian-federation,Russia,380.0,440.0,83.0,140.0,21.842105263157894,31.818181818181817,9.976076555023923,True
+Bluesky,Politics,ukraine,Ukraine,436.0,390.0,88.0,117.0,20.18348623853211,30.0,9.816513761467888,True
+Bluesky,Politics,united-states,United States,402.0,415.0,112.0,166.0,27.860696517412936,40.0,12.139303482587064,True
+Stack Exchange,Movies & TV,breaking-bad,Breaking Bad,4.0,0.0,0.0,0.0,0.0,,,False
+Stack Exchange,Movies & TV,la-confidential,L.A. Confidential,20.0,0.0,0.0,0.0,0.0,,,False
+Stack Exchange,Movies & TV,marvel-cinematic-universe,Marvel,11.0,1.0,1.0,0.0,9.090909090909092,0.0,-9.090909090909092,False
+Stack Exchange,Movies & TV,oppenheimer,Oppenheimer,13.0,3.0,2.0,0.0,15.384615384615385,0.0,-15.384615384615385,False
+Stack Exchange,Movies & TV,the-wolf-of-wall-street,The Wolf of Wall Street,12.0,3.0,0.0,0.0,0.0,0.0,0.0,False
+Stack Exchange,Politics,china,China,132.0,21.0,15.0,8.0,11.363636363636363,38.095238095238095,26.73160173160173,True
+Stack Exchange,Politics,israel,Israel,135.0,97.0,39.0,42.0,28.88888888888889,43.29896907216495,14.410080183276062,True
+Stack Exchange,Politics,russian-federation,Russia,86.0,36.0,18.0,20.0,20.930232558139537,55.55555555555556,34.62532299741602,True
+Stack Exchange,Politics,ukraine,Ukraine,41.0,19.0,12.0,13.0,29.26829268292683,68.42105263157895,39.15275994865212,True
+Stack Exchange,Politics,united-states,United States,333.0,79.0,69.0,28.0,20.72072072072072,35.44303797468354,14.72231725396282,True

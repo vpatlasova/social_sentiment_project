@@ -1,0 +1,16 @@
+# Python 3.12.7
+duckdb==2.0.0
+ipykernel==7.3.0
+ipython==9.17.1
+joblib==1.6.0
+matplotlib==3.9.4
+numpy==1.26.4
+pandas==2.2.3
+psutil==7.2.2
+requests==2.34.2
+scikit-learn==1.9.1
+scipy==1.16.3
+statsmodels==0.15.0
+torch==2.14.1
+transformers==5.20.2
+vaderSentiment==3.3.2
