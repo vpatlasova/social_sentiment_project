@@ -1,6 +1,6 @@
 # Анализ пользовательских настроений в социальных сетях для выявления общественных трендов и реакций
 
-Цель проекта - сократить время и трудозатраты на выявление изменений интереса к темам и настроений пользователей в социальных сетях за счёт автоматического анализа текстов публикаций и реакций на них.
+Цель проекта - на основе автоматизированного анализа данных социальных сетей выявить изменения интереса пользователей к различным темам и определить связь тональности публикаций с активностью аудитории.
 
 Аналитическая гипотеза - эмоционально окрашенные публикации (положительные и отрицательные) чаще получают активный отклик аудитории, чем нейтральные. При этом выраженность данной закономерности различается в зависимости от темы обсуждения.
 
@@ -56,9 +56,9 @@ social_sentiment_project/
 | [Social Media Sentiments Analysis Dataset (Kaggle)](https://www.kaggle.com/datasets/kashishparmar02/social-media-sentiments-analysis-dataset) | `data/social_media_sentiments/sentimentdataset.csv` |
 | [Politics Stack Exchange (Internet Archive)](https://archive.org/download/stackexchange/politics.stackexchange.com.7z) | `data/stackexchange/Posts.xml` |
 | [Movies & TV Stack Exchange (Internet Archive)](https://archive.org/download/stackexchange/movies.stackexchange.com.7z) | `data/movies_stackexchange/Posts.xml` |
-| [Bluesky Public API](https://docs.bsky.app/docs/api/app-bsky-feed-search-posts) | `data/bluesky/` (сохранённая выгрузка сохранена в репризитории) |
+| [Bluesky Public API](https://docs.bsky.app/docs/api/app-bsky-feed-search-posts) | `data/bluesky/` (выгрузка сохранена в репозитории) |
 
-CSV со всеми данными используемыми в проекте и база `social_sentiment.duckdb` сохранены в `data/processed_new/`.
+CSV со всеми данными, используемыми в проекте, и база `social_sentiment.duckdb` сохранены в `data/processed_new/`.
 
 ## Просмотр результатов и запуск проекта
 
