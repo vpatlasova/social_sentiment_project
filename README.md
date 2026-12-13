@@ -4,7 +4,7 @@
 
 Аналитическая гипотеза - эмоционально окрашенные публикации (положительные и отрицательные) чаще получают активный отклик аудитории, чем нейтральные. При этом выраженность данной закономерности различается в зависимости от темы обсуждения.
 
-[Ноутбук в Google Colab](https://colab.research.google.com/drive/1N8CE3i0Z_NdE29Mid5Goi4v0PJsm9baJ) | [Ноутбук в репозитории](Курсовая_работа_2.1_2.6.ipynb) | [Интерактивный дашборд](2_6_dashboard/dashboard_full.html)
+[Ноутбук в Google Colab](https://drive.google.com/file/d/1yhs-ggFyfQhqNl24hsWpg44JgC_WY6uQ/view?usp=sharing) | [Ноутбук в репозитории](Курсовая_работа_2.1_2.6.ipynb) | [Интерактивный дашборд](2_6_dashboard/dashboard_full.html)
 
 ## Этапы исследования
 
@@ -64,7 +64,7 @@ CSV со всеми данными, используемыми в проекте
 
 ### Ноутбук и дашборд
 
-- [ноутбук в Google Drive](https://drive.google.com/file/d/1N8CE3i0Z_NdE29Mid5Goi4v0PJsm9baJ/view?usp=sharing). Результаты вычислений сохранены внутри ноутбука, повторный запуск для просмотра не требуется.
+- [ноутбук в Google Drive](https://drive.google.com/file/d/1yhs-ggFyfQhqNl24hsWpg44JgC_WY6uQ/view?usp=sharing). Результаты вычислений сохранены внутри ноутбука, повторный запуск для просмотра не требуется.
 - Скачать [dashboard_full.html](2_6_dashboard/dashboard_full.html) и открыть в браузере. Либо можно открыть `dashboard.html` в папке `2_6_dashboard`, сохранив рядом `style.css`, `data.js` и `plotly.min.js`.
 
 ### Повторное выполнение расчётов
